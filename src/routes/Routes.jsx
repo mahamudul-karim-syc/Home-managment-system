@@ -20,6 +20,7 @@ import Review from "../pages/Review";
 import MyReview from "../pages/MyReview";
 import PraviteRoutes from "./PraviteRoutes";
 import AdminProtecd from "./AdminProtecd";
+import Search from "../pages/Search";
 
 const router = createBrowserRouter([
   {
@@ -44,49 +45,98 @@ const router = createBrowserRouter([
       },
       {
         path: "/password",
-        element:<PraviteRoutes><PasswordChange /></PraviteRoutes> 
+        element: (
+          <PraviteRoutes>
+            <PasswordChange />
+          </PraviteRoutes>
+        ),
       },
       {
         path: "/details/:id",
-        element:<PraviteRoutes><RoomDetails /></PraviteRoutes> 
+        element: (
+          <PraviteRoutes>
+            <RoomDetails />
+          </PraviteRoutes>
+        ),
       },
       {
         path: "/reserved",
-        element: <PraviteRoutes><MyReserved /></PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            <MyReserved />
+          </PraviteRoutes>
+        ),
       },
       {
         path: "/RoomtRequest",
-        element: <PraviteRoutes><RoometRequest /></PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            <RoometRequest />
+          </PraviteRoutes>
+        ),
       },
       {
         path: "/roomentmy",
-        element: <PraviteRoutes><MyRequest></MyRequest>,</PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            <MyRequest></MyRequest>,
+          </PraviteRoutes>
+        ),
       },
       {
         path: "/sort",
         element: <Sort />,
       },
       {
+        path: "/search",
+        element: (
+          <PraviteRoutes>
+            <Search />
+          </PraviteRoutes>
+        ),
+      },
+      {
         path: "/profile",
-        element: <PraviteRoutes><UserProfile></UserProfile></PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            <UserProfile></UserProfile>
+          </PraviteRoutes>
+        ),
       },
-     {
+      {
         path: "/payment",
-        element: <PraviteRoutes><Payment/></PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            <Payment />
+          </PraviteRoutes>
+        ),
       },
-       {
+      {
         path: "/review",
-        element: <PraviteRoutes> <Review/></PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            {" "}
+            <Review />
+          </PraviteRoutes>
+        ),
       },
-       {
+      {
         path: "/reviemy",
-        element: <PraviteRoutes><MyReview/></PraviteRoutes>
+        element: (
+          <PraviteRoutes>
+            <MyReview />
+          </PraviteRoutes>
+        ),
       },
     ],
   },
   {
     path: "/admin",
-    element: <AdminProtecd><Admin /></AdminProtecd>,
+    element: (
+      <AdminProtecd>
+        <Admin />
+      </AdminProtecd>
+    ),
     children: [
       {
         path: "addroom",

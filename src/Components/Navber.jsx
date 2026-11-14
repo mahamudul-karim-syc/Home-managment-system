@@ -1,10 +1,21 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../Context/AuthProvider";
 
+import { useNavigate } from 'react-router';
+
 const Navber = () => {
   const { authuser, logout } = useContext(AuthContext);
+   const [search, setSearch] = useState('');
+  
+const navigate = useNavigate();
+const handleSearch = () => {
+    if (!search.trim()) return;
+
+    navigate(`/search?category=${encodeURIComponent(search)}`);
+};
+
 
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -146,13 +157,27 @@ const Navber = () => {
         </div>
 
         {/* Right Side */}
-        <div className="navbar-end gap-2">
+        {/* <div className="navbar-end gap-2">
 
-          <input
+          <input to='/serach'
             type="text"
             placeholder="Search rooms..."
             className="input input-bordered w-40 lg:w-52"
+              value={search}
+                onChange={(e) => setSearch(e.target.value)}
+           
           />
+           <button onClick={handleSearch}>
+                Search
+            </button>
+
+            {error && <p>{error}</p>}
+
+            {category.map((item, index) => (
+                <div key={item.id ?? index}>
+                    <h3>{item.category}</h3>
+                </div>
+            ))}
 
           {authuser ? (
             <button
@@ -170,7 +195,43 @@ const Navber = () => {
             </Link>
           )}
 
-        </div>
+        </div> */}
+
+
+<div className="navbar-end gap-2">
+
+  <form
+    onSubmit={(e) => {
+      e.preventDefault();
+      handleSearch();
+    }}
+    className="flex gap-2"
+  >
+    <input
+      type="text"
+      placeholder="Search rooms..."
+      className="input input-bordered w-32 lg:w-52"
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+    />
+
+    <button type="submit" className="btn btn-primary">
+      Search
+    </button>
+  </form>
+
+  {authuser ? (
+    <button onClick={logout} className="btn btn-primary">
+      Logout
+    </button>
+  ) : (
+    <Link to="/Login" className="btn btn-primary">
+      Login
+    </Link>
+  )}
+
+</div>
+
 
       </div>
     </div>
