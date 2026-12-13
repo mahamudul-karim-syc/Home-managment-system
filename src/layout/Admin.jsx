@@ -1,5 +1,6 @@
 import { Link, Outlet } from "react-router";
 import { MdOutlineManageHistory } from "react-icons/md";
+import { FaUsersCog } from "react-icons/fa";
 
 const Admin = () => {
   return (
@@ -53,9 +54,21 @@ const Admin = () => {
                 className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
                 data-tip="manageRoom"
               >
+                
                 {/* manage icon */}
                <MdOutlineManageHistory />
                 <span className="is-drawer-close:hidden">Manage Room</span>
+              </Link>
+            </li>
+             <li>
+              <Link to={'/admin/usersall'}
+                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                data-tip="usersall"
+              >
+                
+                {/* manage icon */}
+              <FaUsersCog />
+                <span className="is-drawer-close:hidden">User All</span>
               </Link>
             </li>
           </ul>

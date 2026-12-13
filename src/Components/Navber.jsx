@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { AuthContext } from "../Context/AuthProvider";
 
 import { useNavigate } from 'react-router';
+import { FaHome } from "react-icons/fa";
 
 const Navber = () => {
   const { authuser, logout } = useContext(AuthContext);
@@ -59,7 +60,7 @@ const handleSearch = () => {
           </label>
 
           <Link to="/Home" className="btn btn-ghost text-xl">
-            🏠 HousingMate
+            <FaHome /> HousingMate
           </Link>
 
         </div>

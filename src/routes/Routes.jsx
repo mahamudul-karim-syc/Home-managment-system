@@ -21,6 +21,7 @@ import MyReview from "../pages/MyReview";
 import PraviteRoutes from "./PraviteRoutes";
 import AdminProtecd from "./AdminProtecd";
 import Search from "../pages/Search";
+import UserAll from "../pages/Admin/UserAll";
 
 const router = createBrowserRouter([
   {
@@ -149,6 +150,10 @@ const router = createBrowserRouter([
       {
         path: "manageRoom",
         element: <Manage />,
+      },
+      {
+        path: "usersall",
+        element: <UserAll/>
       },
     ],
   },
